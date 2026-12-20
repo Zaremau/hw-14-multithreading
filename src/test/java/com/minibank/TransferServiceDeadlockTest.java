@@ -31,7 +31,11 @@ public class TransferServiceDeadlockTest {
         Account account2 = new Account(2L, new BigDecimal("1000.00"));
 
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        ExecutorService executorService = Executors.newFixedThreadPool(2);
+        ExecutorService executorService = Executors.newFixedThreadPool(2, r -> {
+            Thread t = new Thread(r);
+            t.setDaemon(true);
+            return t;
+        });
 
             executorService.submit(() -> {
                 await(countDownLatch);
@@ -57,9 +61,8 @@ public class TransferServiceDeadlockTest {
             for (ThreadInfo info : threadMXBean.getThreadInfo(deadlockedThreadIds)) {
                 System.out.printf("Поток '%s' заблокирован на мониторе %s, который удерживает '%s'%n",
                         info.getThreadName(), info.getLockName(), info.getLockOwnerName());
-
-            executorService.shutdown();
-        }
+            }
+            executorService.shutdownNow();
     }
 
     @Test
