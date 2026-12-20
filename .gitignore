@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db
+
+# Логи и временные файлы
+*.log
+
+# Переменные окружения
+.env
